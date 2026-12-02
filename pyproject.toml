@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project100-api-gateway-and-rate-limiter"
+version = "1.0.0"
+description = "Local API Gateway and Rate Limiter with explicit configuration"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{name = "David Kairu"}]
+dependencies = ["fastapi==0.165.0", "pydantic==2.14.4", "uvicorn==0.55.0", "httpx==0.28.1"]
+
+[project.scripts]
+api-gateway = "api_gateway.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest-tmp"
+
+[tool.coverage.run]
+branch = true
+source = ["api_gateway"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = [".qa", ".venv", ".pytest-tmp", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["api_gateway"]

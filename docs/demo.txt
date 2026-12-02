@@ -1,0 +1,53 @@
+PROJECT 020 — ACTUAL INSTALLED SYNTHETIC HTTP DEMONSTRATION
+Three owned loopback processes; fixed synthetic catalog and echo services.
+Request IDs and elapsed times are actual observations, not benchmarks.
+
+GET /health
+HTTP 200
+{"X-Elapsed-Ms": "0.421", "X-Request-ID": "b650d19cb32d47c097514badbbaff5d1", "X-Status-Code": "200"}
+{"status": "ok"}
+
+GET /gateway/catalog
+HTTP 200
+{"X-Elapsed-Ms": "13.950", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "4", "X-RateLimit-Reset-After": "60", "X-Request-ID": "a8fa259683964cff82c84a455a1e8986", "X-Status-Code": "200"}
+{"items": [{"id": 1, "name": "Demo notebook"}, {"id": 2, "name": "Demo pencil"}]}
+
+GET /gateway/catalog/1
+HTTP 200
+{"X-Elapsed-Ms": "7.092", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "3", "X-RateLimit-Reset-After": "60", "X-Request-ID": "40092f0cd5c148b3ad94873697ea1ca0", "X-Status-Code": "200"}
+{"id": 1, "name": "Demo notebook"}
+
+GET /gateway/catalog/999
+HTTP 404
+{"X-Elapsed-Ms": "6.078", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "2", "X-RateLimit-Reset-After": "60", "X-Request-ID": "f56068ce6e3742d69ce0d6e833c2a32a", "X-Status-Code": "404"}
+{"error": {"code": "not_found", "message": "Catalog item not found."}}
+
+GET /gateway/catalog/2
+HTTP 429
+{"Retry-After": "60", "X-Elapsed-Ms": "0.125", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "0", "X-RateLimit-Reset-After": "60", "X-Request-ID": "44ae279919ff4c62a5212bcfcc2cc66c", "X-Status-Code": "429"}
+{"error": {"code": "rate_limited", "message": "Route group request limit exceeded."}}
+
+POST /gateway/echo {"message": "Synthetic gateway check"}
+HTTP 200
+{"X-Elapsed-Ms": "6.508", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "4", "X-RateLimit-Reset-After": "60", "X-Request-ID": "1e12a774a9504432a2c4252a6ff3eaeb", "X-Status-Code": "200"}
+{"message": "Synthetic gateway check"}
+
+GET /gateway/unknown
+HTTP 404
+{"X-Elapsed-Ms": "0.047", "X-Request-ID": "7f9422b250834fe89475b2df820551c0", "X-Status-Code": "404"}
+{"error": {"code": "not_found", "message": "Not Found"}}
+
+GET /gateway/echo
+HTTP 405
+{"X-Elapsed-Ms": "0.149", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "3", "X-RateLimit-Reset-After": "60", "X-Request-ID": "dfeb40a4a16c4a8cb055b52bdce56683", "X-Status-Code": "405"}
+{"error": {"code": "method_not_allowed", "message": "Method Not Allowed"}}
+
+POST /gateway/echo {"message": "Owned echo upstream has been stopped"}
+HTTP 502
+{"X-Elapsed-Ms": "5.334", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "2", "X-RateLimit-Reset-After": "60", "X-Request-ID": "9ff1fe0227ad4d898f366eaaae47ae8d", "X-Status-Code": "502"}
+{"error": {"code": "bad_gateway", "message": "Upstream connection failed."}}
+
+POST /gateway/echo {}
+HTTP 422
+{"X-Elapsed-Ms": "3.462", "X-RateLimit-Limit": "5", "X-RateLimit-Remaining": "1", "X-RateLimit-Reset-After": "60", "X-Request-ID": "beb5b3287bb84024b9c90a347d34aeda", "X-Status-Code": "422"}
+{"error": {"code": "invalid_request", "message": "Request validation failed."}}
